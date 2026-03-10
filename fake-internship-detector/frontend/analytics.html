@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analytics – InternShield</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/analytics.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">🛡️</span>InternShield</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="detect.html">Detect</a></li>
+      <li><a href="dataset.html">How It Works</a></li>
+      <li><a href="admin.html">Admin</a></li>
+      <li><a href="analytics.html" class="active">Analytics</a></li>
+      <li><a href="contact.html">Awareness</a></li>
+    </ul>
+    <button class="nav-cta" onclick="location.href='detect.html'">Analyze Poster</button>
+    <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<div class="analytics-page">
+  <div class="detect-header">
+    <div class="section-label">REPORTS & INSIGHTS</div>
+    <h1>Analytics <span class="gradient-text">Dashboard</span></h1>
+    <p>Live statistics from all analyzed internship posters.</p>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon blue"><i class="fas fa-chart-bar"></i></div>
+      <div class="kpi-info"><span class="kpi-num" id="kpiTotal">—</span><span class="kpi-label">Total Analyzed</span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon red"><i class="fas fa-ban"></i></div>
+      <div class="kpi-info"><span class="kpi-num" id="kpiFake">—</span><span class="kpi-label">Fake Detected</span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon green"><i class="fas fa-circle-check"></i></div>
+      <div class="kpi-info"><span class="kpi-num" id="kpiReal">—</span><span class="kpi-label">Real Postings</span></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon orange"><i class="fas fa-gauge-high"></i></div>
+      <div class="kpi-info"><span class="kpi-num" id="kpiAvgConf">—</span><span class="kpi-label">Avg Confidence</span></div>
+    </div>
+  </div>
+
+  <!-- CHARTS GRID -->
+  <div class="charts-grid">
+    <!-- Doughnut -->
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <h3>Fake vs Real Distribution</h3>
+        <span class="chart-badge">Pie Chart</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="doughnutChart"></canvas>
+      </div>
+      <div class="chart-legend" id="doughnutLegend"></div>
+    </div>
+
+    <!-- Bar Chart - Daily -->
+    <div class="chart-card wide">
+      <div class="chart-card-header">
+        <h3>Posters Analyzed Over Time</h3>
+        <span class="chart-badge">Bar Chart</span>
+      </div>
+      <div class="chart-wrap tall">
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Top Keywords -->
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <h3>Top Scam Keywords</h3>
+        <span class="chart-badge">Frequency</span>
+      </div>
+      <div class="keywords-chart" id="keywordsChart">
+        <div class="kw-bar-item" data-kw="urgent hiring" data-val="87">
+          <span>urgent hiring</span><div class="kw-bar"><div class="kw-fill" style="width:87%">87</div></div>
+        </div>
+        <div class="kw-bar-item" data-kw="work from home" data-val="76">
+          <span>work from home</span><div class="kw-bar"><div class="kw-fill" style="width:76%">76</div></div>
+        </div>
+        <div class="kw-bar-item" data-kw="no experience" data-val="71">
+          <span>no experience</span><div class="kw-bar"><div class="kw-fill" style="width:71%">71</div></div>
+        </div>
+        <div class="kw-bar-item" data-kw="gmail contact" data-val="65">
+          <span>gmail contact</span><div class="kw-bar"><div class="kw-fill" style="width:65%">65</div></div>
+        </div>
+        <div class="kw-bar-item" data-kw="guaranteed job" data-val="54">
+          <span>guaranteed job</span><div class="kw-bar"><div class="kw-fill" style="width:54%">54</div></div>
+        </div>
+        <div class="kw-bar-item" data-kw="registration fee" data-val="48">
+          <span>registration fee</span><div class="kw-bar"><div class="kw-fill" style="width:48%">48</div></div>
+        </div>
+        <div class="kw-bar-item" data-kw="limited seats" data-val="42">
+          <span>limited seats</span><div class="kw-bar"><div class="kw-fill" style="width:42%">42</div></div>
+        </div>
+        <div class="kw-bar-item" data-kw="apply immediately" data-val="38">
+          <span>apply immediately</span><div class="kw-bar"><div class="kw-fill" style="width:38%">38</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confidence Distribution -->
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <h3>Confidence Score Distribution</h3>
+        <span class="chart-badge">Histogram</span>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="histChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECENT ACTIVITY TABLE -->
+  <div class="recent-section">
+    <div class="admin-table-header">
+      <h3>Recent Analysis Activity</h3>
+    </div>
+    <div class="table-container">
+      <table class="admin-table">
+        <thead>
+          <tr><th>#</th><th>Text Preview</th><th>Result</th><th>Confidence</th><th>Date</th></tr>
+        </thead>
+        <tbody id="recentTableBody"></tbody>
+      </table>
+      <div class="table-loading" id="recentLoading"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer mini-footer">
+  <div class="footer-bottom"><p>© 2024 InternShield Analytics.</p></div>
+</footer>
+
+
+<script type="module" src="js/analytics.js"></script>
+</body>
+</html>

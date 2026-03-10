@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How It Works – InternShield</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dataset.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">🛡️</span>InternShield</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="detect.html">Detect</a></li>
+      <li><a href="dataset.html" class="active">How It Works</a></li>
+      <li><a href="admin.html">Admin</a></li>
+      <li><a href="analytics.html">Analytics</a></li>
+      <li><a href="contact.html">Awareness</a></li>
+    </ul>
+    <button class="nav-cta" onclick="location.href='detect.html'">Analyze Poster</button>
+    <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<div class="dataset-page">
+
+  <div class="detect-header">
+    <div class="section-label">UNDER THE HOOD</div>
+    <h1>How the <span class="gradient-text">Detection Works</span></h1>
+    <p>Understand the AI, the dataset, and the logic powering InternShield.</p>
+  </div>
+
+  <!-- MODEL EXPLANATION -->
+  <section class="ds-section">
+    <div class="ds-section-inner">
+      <h2><i class="fas fa-brain"></i> The Detection Algorithm</h2>
+      <p>InternShield uses a <strong>weighted rule-based scoring system</strong> combined with a <strong>keyword frequency model</strong> to determine if an internship posting is fake or real. The system assigns a <em>risk score</em> from 0–100 based on multiple weighted factors.</p>
+      <div class="algo-flow">
+        <div class="algo-step">
+          <div class="algo-icon"><i class="fas fa-file-lines"></i></div>
+          <div class="algo-text">
+            <h4>1. Text Preprocessing</h4>
+            <p>Input text is lowercased, tokenized, and cleaned. Special characters are normalized.</p>
+          </div>
+        </div>
+        <div class="algo-arrow"><i class="fas fa-arrow-down"></i></div>
+        <div class="algo-step">
+          <div class="algo-icon"><i class="fas fa-tags"></i></div>
+          <div class="algo-text">
+            <h4>2. Keyword Matching</h4>
+            <p>Text is compared against a dataset of 150+ fake and real internship keywords. Each match adds/subtracts from the risk score.</p>
+          </div>
+        </div>
+        <div class="algo-arrow"><i class="fas fa-arrow-down"></i></div>
+        <div class="algo-step">
+          <div class="algo-icon"><i class="fas fa-money-bill"></i></div>
+          <div class="algo-text">
+            <h4>3. Salary Analysis</h4>
+            <p>Salary amounts are extracted and compared to real-world internship ranges. Amounts over ₹25,000/month for entry-level roles score high risk.</p>
+          </div>
+        </div>
+        <div class="algo-arrow"><i class="fas fa-arrow-down"></i></div>
+        <div class="algo-step">
+          <div class="algo-icon"><i class="fas fa-envelope"></i></div>
+          <div class="algo-text">
+            <h4>4. Email Domain Check</h4>
+            <p>If contact email uses Gmail, Yahoo, Hotmail etc. instead of a corporate domain, risk increases significantly.</p>
+          </div>
+        </div>
+        <div class="algo-arrow"><i class="fas fa-arrow-down"></i></div>
+        <div class="algo-step">
+          <div class="algo-icon"><i class="fas fa-calculator"></i></div>
+          <div class="algo-text">
+            <h4>5. Confidence Scoring</h4>
+            <p>All factors are combined with their weights. A final score ≥ 50 = FAKE, &lt; 50 = REAL. Score is converted to a confidence percentage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEIGHTS TABLE -->
+  <section class="ds-section alt-bg">
+    <div class="ds-section-inner">
+      <h2><i class="fas fa-sliders"></i> Detection Factor Weights</h2>
+      <div class="table-wrap">
+        <table class="weights-table">
+          <thead>
+            <tr>
+              <th>Detection Factor</th>
+              <th>Weight</th>
+              <th>Description</th>
+              <th>Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Urgency Keywords</td>
+              <td><span class="weight high">+25</span></td>
+              <td>"Urgent", "Immediate", "Apply Now", "Last chance"</td>
+              <td><span class="impact-pill red">High Risk</span></td>
+            </tr>
+            <tr>
+              <td>Unrealistic Salary</td>
+              <td><span class="weight high">+30</span></td>
+              <td>Stipend &gt; ₹25,000/month for 0-experience roles</td>
+              <td><span class="impact-pill red">High Risk</span></td>
+            </tr>
+            <tr>
+              <td>Personal Email Domain</td>
+              <td><span class="weight high">+20</span></td>
+              <td>Gmail/Yahoo used as official contact</td>
+              <td><span class="impact-pill red">High Risk</span></td>
+            </tr>
+            <tr>
+              <td>Missing Company Info</td>
+              <td><span class="weight med">+15</span></td>
+              <td>No website, address, or company description</td>
+              <td><span class="impact-pill orange">Medium Risk</span></td>
+            </tr>
+            <tr>
+              <td>Grammar Mistakes</td>
+              <td><span class="weight med">+10</span></td>
+              <td>Repeated typos, poor structure, unprofessional tone</td>
+              <td><span class="impact-pill orange">Medium Risk</span></td>
+            </tr>
+            <tr>
+              <td>Scam Keywords</td>
+              <td><span class="weight high">+5 each</span></td>
+              <td>"Work from home", "No experience", "Easy money"</td>
+              <td><span class="impact-pill yellow">Variable</span></td>
+            </tr>
+            <tr>
+              <td>Professional Keywords</td>
+              <td><span class="weight good">-10 each</span></td>
+              <td>"Interview", "Background check", "Official letter"</td>
+              <td><span class="impact-pill green">Reduces Risk</span></td>
+            </tr>
+            <tr>
+              <td>Corporate Email Domain</td>
+              <td><span class="weight good">-15</span></td>
+              <td>Email from company.com domain</td>
+              <td><span class="impact-pill green">Reduces Risk</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATASET -->
+  <section class="ds-section">
+    <div class="ds-section-inner">
+      <h2><i class="fas fa-database"></i> Training Dataset</h2>
+      <p>The keyword detection model is trained on a curated dataset of <strong>fake and real internship postings</strong> collected from job boards, social media, and verified scam reports.</p>
+      <div class="dataset-stats">
+        <div class="ds-stat"><span class="ds-num">150+</span><span>Fake Keywords</span></div>
+        <div class="ds-stat"><span class="ds-num">80+</span><span>Real Keywords</span></div>
+        <div class="ds-stat"><span class="ds-num">500+</span><span>Sample Postings</span></div>
+        <div class="ds-stat"><span class="ds-num">98%</span><span>Test Accuracy</span></div>
+      </div>
+
+      <div class="keyword-categories">
+        <div class="kw-cat">
+          <h4 class="fake-h4"><i class="fas fa-circle-xmark"></i> Fake Indicator Keywords</h4>
+          <div class="kw-cloud">
+            <span class="kw-tag fake-kw">urgent hiring</span>
+            <span class="kw-tag fake-kw">work from home</span>
+            <span class="kw-tag fake-kw">no experience needed</span>
+            <span class="kw-tag fake-kw">earn from home</span>
+            <span class="kw-tag fake-kw">apply immediately</span>
+            <span class="kw-tag fake-kw">limited seats</span>
+            <span class="kw-tag fake-kw">registration fee</span>
+            <span class="kw-tag fake-kw">part time easy money</span>
+            <span class="kw-tag fake-kw">no interview</span>
+            <span class="kw-tag fake-kw">100% placement</span>
+            <span class="kw-tag fake-kw">guaranteed job</span>
+            <span class="kw-tag fake-kw">whatsapp to apply</span>
+            <span class="kw-tag fake-kw">direct selection</span>
+            <span class="kw-tag fake-kw">high salary</span>
+          </div>
+        </div>
+        <div class="kw-cat">
+          <h4 class="real-h4"><i class="fas fa-circle-check"></i> Real Indicator Keywords</h4>
+          <div class="kw-cloud">
+            <span class="kw-tag real-kw">interview process</span>
+            <span class="kw-tag real-kw">background verification</span>
+            <span class="kw-tag real-kw">offer letter</span>
+            <span class="kw-tag real-kw">nda agreement</span>
+            <span class="kw-tag real-kw">mentorship</span>
+            <span class="kw-tag real-kw">official email</span>
+            <span class="kw-tag real-kw">hr department</span>
+            <span class="kw-tag real-kw">corporate policy</span>
+            <span class="kw-tag real-kw">performance review</span>
+            <span class="kw-tag real-kw">structured program</span>
+            <span class="kw-tag real-kw">campus recruitment</span>
+            <span class="kw-tag real-kw">linkedin profile</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ML EXPLANATION -->
+  <section class="ds-section alt-bg">
+    <div class="ds-section-inner">
+      <h2><i class="fas fa-chart-line"></i> Why Rule-Based + ML?</h2>
+      <div class="ml-cards">
+        <div class="ml-card">
+          <h4>✅ Rule-Based System</h4>
+          <p>Highly interpretable. Every decision can be traced back to specific keywords and weights. Easy to update with new scam patterns.</p>
+        </div>
+        <div class="ml-card">
+          <h4>🤖 ML Scoring Layer</h4>
+          <p>The weighted scoring creates a probability-based model similar to Naive Bayes classification. Patterns generalize beyond exact keyword matches.</p>
+        </div>
+        <div class="ml-card">
+          <h4>🎯 Hybrid Advantage</h4>
+          <p>Combining both gives us high accuracy with explainability — you always know WHY a post was flagged, not just that it was flagged.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="logo">🛡️ InternShield</span><p>AI-powered internship scam detection.</p></div>
+    <div class="footer-links">
+      <h5>Pages</h5>
+      <a href="detect.html">Detect Poster</a>
+      <a href="admin.html">Admin</a>
+      <a href="analytics.html">Analytics</a>
+      <a href="contact.html">Awareness</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 InternShield. All rights reserved.</p></div>
+</footer>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

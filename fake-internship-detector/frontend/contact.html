@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Awareness – InternShield</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/contact.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">🛡️</span>InternShield</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="detect.html">Detect</a></li>
+      <li><a href="dataset.html">How It Works</a></li>
+      <li><a href="admin.html">Admin</a></li>
+      <li><a href="analytics.html">Analytics</a></li>
+      <li><a href="contact.html" class="active">Awareness</a></li>
+    </ul>
+    <button class="nav-cta" onclick="location.href='detect.html'">Analyze Poster</button>
+    <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<div class="contact-page">
+
+  <div class="detect-header">
+    <div class="section-label">STAY SAFE</div>
+    <h1>Internship Scam <span class="gradient-text">Awareness</span></h1>
+    <p>Learn how to identify and avoid fake internship postings. Knowledge is your best protection.</p>
+  </div>
+
+  <!-- TIPS GRID -->
+  <section class="tips-section">
+    <h2>🛡️ Safety Guidelines for Students</h2>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-num">01</div>
+        <div class="tip-icon"><i class="fas fa-building-circle-check"></i></div>
+        <h4>Verify the Company</h4>
+        <p>Always Google the company name + "internship scam". Check if they have a legitimate website, LinkedIn page, and Glassdoor reviews before applying.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">02</div>
+        <div class="tip-icon"><i class="fas fa-envelope-open-text"></i></div>
+        <h4>Check Email Domains</h4>
+        <p>Legitimate companies contact from official domains (e.g., @tcs.com). Never trust recruiters using Gmail, Yahoo, or Hotmail for official communication.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">03</div>
+        <div class="tip-icon"><i class="fas fa-money-bill-wave"></i></div>
+        <h4>Realistic Salary Expectations</h4>
+        <p>Entry-level internships typically pay ₹5,000–₹15,000/month. Anything above ₹30,000 for a no-experience role is a major red flag.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">04</div>
+        <div class="tip-icon"><i class="fas fa-credit-card"></i></div>
+        <h4>Never Pay to Apply</h4>
+        <p>Legitimate companies will NEVER ask you to pay a registration fee, security deposit, or training fee to get an internship.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">05</div>
+        <div class="tip-icon"><i class="fas fa-person-chalkboard"></i></div>
+        <h4>Expect a Proper Interview</h4>
+        <p>Real internships have interview processes. Immediate selection without any interview or assessment is a classic scam tactic.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">06</div>
+        <div class="tip-icon"><i class="fas fa-id-card"></i></div>
+        <h4>Protect Personal Data</h4>
+        <p>Never share Aadhaar, PAN, bank account numbers, or passwords with recruiters you haven't verified through official channels.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">07</div>
+        <div class="tip-icon"><i class="fas fa-clock"></i></div>
+        <h4>Beware of Urgency</h4>
+        <p>Scammers create false urgency with phrases like "Apply in 24 hours" or "Only 2 seats left". Real companies don't pressure you like this.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">08</div>
+        <div class="tip-icon"><i class="fas fa-magnifying-glass"></i></div>
+        <h4>Use Our Detector</h4>
+        <p>Before applying to any internship, paste the posting text into InternShield for a free AI analysis. It takes only seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCAM CHECKLIST -->
+  <section class="checklist-section">
+    <div class="checklist-inner">
+      <h2>🚨 Quick Scam Checklist</h2>
+      <p>If you answer YES to 3 or more of these, the posting is likely fake:</p>
+      <div class="checklist">
+        <label class="check-item"><input type="checkbox"/> <span>Does the posting offer unusually high pay for no experience?</span></label>
+        <label class="check-item"><input type="checkbox"/> <span>Is the contact email a Gmail / Yahoo / personal domain?</span></label>
+        <label class="check-item"><input type="checkbox"/> <span>Is there no company website or LinkedIn listed?</span></label>
+        <label class="check-item"><input type="checkbox"/> <span>Does it say "Urgent" or "Apply Immediately"?</span></label>
+        <label class="check-item"><input type="checkbox"/> <span>Are there grammar or spelling mistakes throughout?</span></label>
+        <label class="check-item"><input type="checkbox"/> <span>Does it promise guaranteed job placement?</span></label>
+        <label class="check-item"><input type="checkbox"/> <span>Is there mention of paying a fee to apply or register?</span></label>
+        <label class="check-item"><input type="checkbox"/> <span>No interview process mentioned?</span></label>
+      </div>
+      <div class="checklist-result" id="checklistResult">
+        <span id="checkCount">0</span> red flags selected
+        <div class="check-verdict" id="checkVerdict"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHERE TO REPORT -->
+  <section class="report-section">
+    <h2>📢 Where to Report Scams</h2>
+    <div class="report-grid">
+      <div class="report-card">
+        <div class="rep-icon"><i class="fas fa-shield-halved"></i></div>
+        <h4>Cyber Crime Portal</h4>
+        <p>Report to India's official cybercrime portal</p>
+        <a href="https://cybercrime.gov.in" target="_blank" class="rep-link">cybercrime.gov.in <i class="fas fa-external-link"></i></a>
+      </div>
+      <div class="report-card">
+        <div class="rep-icon"><i class="fas fa-phone"></i></div>
+        <h4>Helpline Number</h4>
+        <p>National Cyber Crime Helpline Number</p>
+        <a href="tel:1930" class="rep-link">1930 <i class="fas fa-external-link"></i></a>
+      </div>
+      <div class="report-card">
+        <div class="rep-icon"><i class="fab fa-linkedin"></i></div>
+        <h4>LinkedIn Report</h4>
+        <p>Report suspicious job postings directly on LinkedIn</p>
+        <a href="https://linkedin.com" target="_blank" class="rep-link">linkedin.com/help <i class="fas fa-external-link"></i></a>
+      </div>
+      <div class="report-card">
+        <div class="rep-icon"><i class="fas fa-university"></i></div>
+        <h4>Report to College</h4>
+        <p>Inform your placement cell about suspicious internships</p>
+        <a href="#" class="rep-link">Contact Placement Cell <i class="fas fa-external-link"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section class="contact-form-section">
+    <div class="contact-form-inner">
+      <h2>📬 Submit a Scam Report</h2>
+      <p>Help us improve our database by reporting fake internship postings you've encountered.</p>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group half">
+            <label>Your Name</label>
+            <input type="text" id="reportName" placeholder="e.g., Rahul Sharma"/>
+          </div>
+          <div class="form-group half">
+            <label>Your Email</label>
+            <input type="email" id="reportEmail" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Fake Internship Posting Text</label>
+          <textarea id="reportText" rows="6" placeholder="Paste the suspicious internship text here..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Why do you think it's fake?</label>
+          <textarea id="reportReason" rows="3" placeholder="e.g., They asked for registration fee, Gmail contact, no interview..."></textarea>
+        </div>
+        <button class="btn-primary" id="submitReportBtn"><i class="fas fa-paper-plane"></i> Submit Report</button>
+        <div class="submit-msg" id="submitMsg"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="logo">🛡️ InternShield</span><p>AI-powered internship scam detection.</p></div>
+    <div class="footer-links">
+      <h5>Pages</h5>
+      <a href="detect.html">Detect Poster</a>
+      <a href="admin.html">Admin</a>
+      <a href="analytics.html">Analytics</a>
+    </div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 InternShield. All rights reserved.</p></div>
+</footer>
+
+
+<script type="module" src="js/contact.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detect Poster – InternShield AI</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/detect.css"/>
+  <link rel="stylesheet" href="css/detect-ai.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">🛡️</span>InternShield</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="detect.html" class="active">Detect</a></li>
+      <li><a href="dataset.html">How It Works</a></li>
+      <li><a href="admin.html">Admin</a></li>
+      <li><a href="analytics.html">Analytics</a></li>
+      <li><a href="contact.html">Awareness</a></li>
+    </ul>
+    <button class="nav-cta" onclick="location.href='detect.html'">Analyze Poster</button>
+    <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<div class="api-key-banner" id="apiKeyBanner">
+  <i class="fas fa-key"></i>
+  <span>Set your Gemini API key to enable real AI analysis</span>
+  <button class="api-key-set-btn" id="showApiKeyModal">Set API Key</button>
+  <button class="api-key-dismiss" id="dismissApiBanner"><i class="fas fa-xmark"></i></button>
+</div>
+
+<div class="detect-page">
+  <div class="detect-header">
+    <div class="section-label">
+      <span class="ai-badge-header"><i class="fas fa-robot"></i> GEMINI AI POWERED</span>
+    </div>
+    <h1>Analyze Internship <span class="gradient-text">Poster</span></h1>
+    <p>Powered by Google Gemini 1.5 Flash — real AI analysis, not just keywords.</p>
+  </div>
+
+  <div class="detect-container">
+    <div class="input-panel">
+      <div class="api-status-bar" id="apiStatusBar">
+        <span class="api-dot" id="apiDot"></span>
+        <span id="apiStatusText">Gemini AI: Not configured</span>
+        <button class="api-change-btn" id="changeApiKey"><i class="fas fa-gear"></i></button>
+      </div>
+
+      <div class="tab-switcher">
+        <button class="tab-btn active" data-tab="text"><i class="fas fa-align-left"></i> Paste Text</button>
+        <button class="tab-btn" data-tab="image"><i class="fas fa-image"></i> Upload Image</button>
+      </div>
+
+      <div class="tab-content active" id="tab-text">
+        <div class="form-group">
+          <label>Paste Internship Posting Text</label>
+          <textarea id="posterText" rows="10" placeholder="Paste the full internship posting text here...&#10;&#10;Example:&#10;URGENT HIRING! Work from home internship. Earn Rs.50,000/month. No experience needed. Apply now: hr.jobs@gmail.com. Only 5 seats left!"></textarea>
+          <div class="char-count"><span id="charCount">0</span> characters</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group half">
+            <label>Company Name (Optional)</label>
+            <input type="text" id="companyName" placeholder="e.g., TCS, Infosys, XYZ Pvt Ltd"/>
+          </div>
+          <div class="form-group half">
+            <label>Stipend Mentioned (Optional)</label>
+            <input type="text" id="stipendMentioned" placeholder="e.g., Rs.50,000/month"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Contact Email in Posting (Optional)</label>
+          <input type="email" id="contactEmail" placeholder="e.g., hr@company.com or xyz.jobs@gmail.com"/>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-image">
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="imageInput" accept="image/*" hidden/>
+          <div class="upload-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+          <h3>Drop your poster image here</h3>
+          <p>or click to browse files</p>
+          <span class="file-types">PNG, JPG, JPEG, WebP - Max 5MB - Gemini Vision will read it</span>
+          <div class="preview-container" id="previewContainer" style="display:none">
+            <img id="imagePreview" src="" alt="Preview"/>
+            <button class="remove-img" id="removeImg"><i class="fas fa-xmark"></i></button>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:16px">
+          <label>Additional Text (Optional)</label>
+          <textarea id="imageText" rows="4" placeholder="Any extra text to add alongside the image..."></textarea>
+        </div>
+      </div>
+
+      <button class="analyze-btn" id="analyzeBtn">
+        <span class="btn-text"><i class="fas fa-robot"></i> Analyze with Gemini AI</span>
+        <span class="btn-loading" style="display:none"><i class="fas fa-spinner fa-spin"></i> AI is thinking...</span>
+      </button>
+
+      <div class="fallback-toggle">
+        <label class="toggle-label">
+          <input type="checkbox" id="useFallback" checked/>
+          <span class="toggle-switch"></span>
+          <span>Use rule-based fallback if AI fails</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="result-panel" id="resultPanel">
+      <div class="result-placeholder" id="resultPlaceholder">
+        <div class="placeholder-icon"><i class="fas fa-robot"></i></div>
+        <h3>Gemini AI Ready</h3>
+        <p>Paste internship text or upload an image and click Analyze.</p>
+        <div class="ai-features-list">
+          <div class="ai-feat"><i class="fas fa-check"></i> Real AI analysis, not just keywords</div>
+          <div class="ai-feat"><i class="fas fa-check"></i> Vision: reads poster images directly</div>
+          <div class="ai-feat"><i class="fas fa-check"></i> Chat assistant after analysis</div>
+          <div class="ai-feat"><i class="fas fa-check"></i> Detailed reason for every verdict</div>
+        </div>
+      </div>
+
+      <div class="result-content" id="resultContent" style="display:none">
+        <div class="ai-powered-badge" id="aiPoweredBadge">
+          <i class="fas fa-robot"></i> Analyzed by Gemini AI
+        </div>
+
+        <div class="verdict-card" id="verdictCard">
+          <div class="verdict-icon" id="verdictIcon"></div>
+          <div class="verdict-label" id="verdictLabel"></div>
+          <div class="verdict-sub" id="verdictSub"></div>
+          <div class="confidence-container">
+            <div class="conf-label">AI Confidence Score</div>
+            <div class="conf-bar-wrap">
+              <div class="conf-bar-fill" id="confBarFill"></div>
+            </div>
+            <div class="conf-score" id="confScore"></div>
+          </div>
+        </div>
+
+        <div class="ai-summary-box">
+          <div class="ais-header"><i class="fas fa-brain"></i> Gemini AI Summary</div>
+          <p id="aiSummaryText"></p>
+        </div>
+
+        <div class="flags-section">
+          <h4><i class="fas fa-flag"></i> Red Flags Detected</h4>
+          <div class="flags-list" id="flagsList"></div>
+        </div>
+
+        <div class="good-signs-section" id="goodSignsSection" style="display:none">
+          <h4><i class="fas fa-circle-check"></i> Positive Indicators</h4>
+          <div class="good-signs-list" id="goodSignsList"></div>
+        </div>
+
+        <div class="deep-analysis">
+          <h4><i class="fas fa-microscope"></i> Deep Analysis</h4>
+          <div class="deep-grid">
+            <div class="deep-card">
+              <div class="deep-icon"><i class="fas fa-money-bill"></i></div>
+              <h5>Salary Analysis</h5>
+              <p id="salaryAnalysisText">—</p>
+            </div>
+            <div class="deep-card">
+              <div class="deep-icon"><i class="fas fa-envelope"></i></div>
+              <h5>Email Analysis</h5>
+              <p id="emailAnalysisText">—</p>
+            </div>
+            <div class="deep-card">
+              <div class="deep-icon"><i class="fas fa-building"></i></div>
+              <h5>Company Analysis</h5>
+              <p id="companyAnalysisText">—</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="keywords-section">
+          <h4><i class="fas fa-highlighter"></i> Suspicious Keywords (AI-detected)</h4>
+          <div class="keywords-wrap" id="keywordsWrap"></div>
+        </div>
+
+        <div class="highlighted-text-section">
+          <h4><i class="fas fa-align-left"></i> Analyzed Text (Highlighted)</h4>
+          <div class="highlighted-text-box" id="highlightedTextBox"></div>
+        </div>
+
+        <div class="recommendation-box">
+          <div class="rec-icon"><i class="fas fa-lightbulb"></i></div>
+          <div>
+            <h5>AI Recommendation</h5>
+            <p id="recommendationText"></p>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-download" id="downloadReport"><i class="fas fa-file-arrow-down"></i> Download Report</button>
+          <button class="btn-chat" id="openChatBtn"><i class="fas fa-comments"></i> Ask AI</button>
+          <button class="btn-reset" id="resetBtn"><i class="fas fa-rotate-left"></i> New Analysis</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI CHAT PANEL -->
+<div class="chat-overlay" id="chatOverlay" style="display:none">
+  <div class="chat-panel">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar"><i class="fas fa-robot"></i></div>
+        <div>
+          <h4>InternShield AI</h4>
+          <span class="chat-online"><span class="pulse-dot"></span> Powered by Gemini</span>
+        </div>
+      </div>
+      <button class="chat-close" id="chatClose"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg ai-msg">
+        <div class="msg-avatar"><i class="fas fa-robot"></i></div>
+        <div class="msg-bubble">Hi! I have analyzed the internship posting. Ask me anything about it — like <em>"Is this salary realistic?"</em> or <em>"What should I do next?"</em></div>
+      </div>
+    </div>
+    <div class="quick-prompts" id="quickPrompts">
+      <button class="qp-btn" data-prompt="Is the salary mentioned realistic for this type of role?">Salary realistic?</button>
+      <button class="qp-btn" data-prompt="What are the biggest red flags in this posting?">Top red flags?</button>
+      <button class="qp-btn" data-prompt="How can I verify if this company is legitimate?">Verify company?</button>
+      <button class="qp-btn" data-prompt="Should I apply to this internship? What would you advise?">Should I apply?</button>
+    </div>
+    <div class="chat-input-area">
+      <textarea id="chatInput" placeholder="Ask anything about this internship..." rows="1"></textarea>
+      <button class="chat-send-btn" id="chatSendBtn"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS OVERLAY -->
+<div class="progress-overlay" id="progressOverlay" style="display:none">
+  <div class="progress-card">
+    <div class="gemini-loader">
+      <div class="gem-ring"></div>
+      <div class="gem-icon"><i class="fas fa-robot"></i></div>
+    </div>
+    <h3>Gemini AI Analyzing...</h3>
+    <p class="progress-subtitle" id="progressSubtitle">Connecting to Google Gemini 1.5 Flash</p>
+    <div class="progress-steps">
+      <div class="p-step" id="step1"><i class="fas fa-circle"></i> Preparing poster data</div>
+      <div class="p-step" id="step2"><i class="fas fa-circle"></i> Sending to Gemini AI</div>
+      <div class="p-step" id="step3"><i class="fas fa-circle"></i> AI reading content</div>
+      <div class="p-step" id="step4"><i class="fas fa-circle"></i> Detecting red flags</div>
+      <div class="p-step" id="step5"><i class="fas fa-circle"></i> Generating full report</div>
+    </div>
+  </div>
+</div>
+
+<!-- API KEY MODAL -->
+<div class="modal-overlay" id="apiKeyModal" style="display:none">
+  <div class="modal-card api-key-modal-card">
+    <div class="modal-header">
+      <h3><i class="fas fa-key"></i> Configure Gemini AI</h3>
+      <button class="modal-close" id="apiKeyModalClose"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <p style="color:var(--text2);font-size:14px;margin-bottom:20px">
+        Your API key is saved only in your browser localStorage. It is sent only to Google's API — never anywhere else.
+      </p>
+      <div class="form-group">
+        <label>Gemini API Key</label>
+        <div class="api-input-wrap">
+          <input type="password" id="apiKeyInput" placeholder="AIzaSy..."/>
+          <button class="toggle-pw" id="togglePw"><i class="fas fa-eye"></i></button>
+        </div>
+      </div>
+      <div class="api-key-help">
+        <i class="fas fa-info-circle"></i>
+        Get your free API key at <a href="https://aistudio.google.com/app/apikey" target="_blank">aistudio.google.com</a>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="apiKeyCancel">Cancel</button>
+      <button class="btn-primary" id="apiKeySave"><i class="fas fa-save"></i> Save and Connect</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer mini-footer">
+  <div class="footer-bottom"><p>2024 InternShield. Powered by Google Gemini AI.</p></div>
+</footer>
+
+<script src="js/detection-engine.js"></script>
+<script src="js/gemini-ai.js"></script>
+<script type="module" src="js/detect.js"></script>
+</body>
+</html>

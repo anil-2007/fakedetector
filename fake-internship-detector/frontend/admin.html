@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard – InternShield</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/admin.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">🛡️</span>InternShield</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="detect.html">Detect</a></li>
+      <li><a href="dataset.html">How It Works</a></li>
+      <li><a href="admin.html" class="active">Admin</a></li>
+      <li><a href="analytics.html">Analytics</a></li>
+      <li><a href="contact.html">Awareness</a></li>
+    </ul>
+    <button class="nav-cta" onclick="location.href='detect.html'">Analyze Poster</button>
+    <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<div class="admin-page">
+  <div class="admin-header">
+    <div>
+      <div class="section-label">ADMIN PANEL</div>
+      <h1>Admin <span class="gradient-text">Dashboard</span></h1>
+    </div>
+    <div class="admin-header-actions">
+      <button class="btn-refresh" id="refreshBtn"><i class="fas fa-rotate-right"></i> Refresh</button>
+      <button class="btn-export" id="exportBtn"><i class="fas fa-file-export"></i> Export CSV</button>
+    </div>
+  </div>
+
+  <!-- STATS CARDS -->
+  <div class="admin-stats">
+    <div class="admin-stat-card">
+      <div class="asc-icon blue"><i class="fas fa-file-image"></i></div>
+      <div class="asc-info">
+        <span class="asc-num" id="totalPosters">0</span>
+        <span class="asc-label">Total Posters</span>
+      </div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="asc-icon red"><i class="fas fa-skull-crossbones"></i></div>
+      <div class="asc-info">
+        <span class="asc-num" id="fakeCount">0</span>
+        <span class="asc-label">Fake Detected</span>
+      </div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="asc-icon green"><i class="fas fa-shield-check"></i></div>
+      <div class="asc-info">
+        <span class="asc-num" id="realCount">0</span>
+        <span class="asc-label">Real Detected</span>
+      </div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="asc-icon purple"><i class="fas fa-percent"></i></div>
+      <div class="asc-info">
+        <span class="asc-num" id="fakePercent">0%</span>
+        <span class="asc-label">Fake Rate</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTERS & SEARCH -->
+  <div class="admin-controls">
+    <div class="search-wrap">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search by text, company, result..."/>
+    </div>
+    <div class="filter-wrap">
+      <select id="filterResult">
+        <option value="all">All Results</option>
+        <option value="FAKE">Fake Only</option>
+        <option value="REAL">Real Only</option>
+      </select>
+      <select id="sortBy">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="confidence">Highest Confidence</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="admin-table-wrap">
+    <div class="admin-table-header">
+      <h3>Uploaded Posters <span class="table-count" id="tableCount"></span></h3>
+    </div>
+    <div class="table-container">
+      <table class="admin-table" id="postersTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Preview Text</th>
+            <th>Result</th>
+            <th>Confidence</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="postersTableBody">
+          <!-- Rows injected by JS -->
+        </tbody>
+      </table>
+      <div class="empty-table" id="emptyTable" style="display:none">
+        <i class="fas fa-inbox"></i>
+        <p>No records found. Start analyzing posters!</p>
+        <a href="detect.html" class="btn-primary">Analyze Now</a>
+      </div>
+      <div class="table-loading" id="tableLoading">
+        <i class="fas fa-spinner fa-spin"></i> Loading records...
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="pagination" id="pagination"></div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="modalOverlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Poster Details</h3>
+      <button class="modal-close" id="modalClose"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <!-- Filled by JS -->
+    </div>
+    <div class="modal-footer">
+      <button class="btn-delete-modal" id="modalDeleteBtn"><i class="fas fa-trash"></i> Delete Record</button>
+      <button class="btn-close-modal" id="modalCloseBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM -->
+<div class="confirm-overlay" id="confirmOverlay" style="display:none">
+  <div class="confirm-card">
+    <i class="fas fa-triangle-exclamation" style="color:#ef4444;font-size:2rem"></i>
+    <h3>Delete Record?</h3>
+    <p>This action cannot be undone. The poster record will be permanently deleted.</p>
+    <div class="confirm-actions">
+      <button class="btn-cancel" id="confirmCancel">Cancel</button>
+      <button class="btn-confirm-delete" id="confirmDelete">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer mini-footer">
+  <div class="footer-bottom"><p>© 2024 InternShield Admin Panel.</p></div>
+</footer>
+
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

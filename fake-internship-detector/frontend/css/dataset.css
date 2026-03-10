@@ -1,0 +1,167 @@
+/* ===========================
+   DATASET PAGE STYLES
+   =========================== */
+
+.dataset-page { max-width: 1280px; margin: 0 auto; padding: 0 24px 80px; }
+
+.ds-section { padding: 60px 0; border-top: 1px solid var(--border); }
+.ds-section.alt-bg { background: var(--bg2); margin: 0 -24px; padding: 60px 24px; }
+
+.ds-section-inner { max-width: 960px; margin: 0 auto; }
+
+.ds-section h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ds-section h2 i { color: var(--accent2); }
+.ds-section p { color: var(--text2); line-height: 1.7; margin-bottom: 24px; }
+
+/* ALGO FLOW */
+.algo-flow { display: flex; flex-direction: column; gap: 4px; margin-top: 24px; }
+
+.algo-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: all 0.2s;
+}
+.algo-step:hover { border-color: var(--accent); }
+
+.algo-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(99,102,241,0.12);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--accent2);
+  flex-shrink: 0;
+}
+
+.algo-text h4 { font-size: 15px; margin-bottom: 4px; }
+.algo-text p { color: var(--text2); font-size: 13px; margin: 0; }
+
+.algo-arrow { text-align: center; color: var(--text2); padding: 4px 0; font-size: 14px; }
+
+/* WEIGHTS TABLE */
+.table-wrap { overflow-x: auto; }
+
+.weights-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.weights-table th {
+  background: var(--card);
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.weights-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+}
+.weights-table tr:last-child td { border-bottom: none; }
+.weights-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.weight {
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+.weight.high { color: #ef4444; }
+.weight.med { color: #f97316; }
+.weight.good { color: #22c55e; }
+
+.impact-pill {
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.impact-pill.red { background: rgba(239,68,68,0.15); color: #ef4444; }
+.impact-pill.orange { background: rgba(249,115,22,0.15); color: #f97316; }
+.impact-pill.yellow { background: rgba(234,179,8,0.15); color: #eab308; }
+.impact-pill.green { background: rgba(34,197,94,0.15); color: #22c55e; }
+
+/* DATASET STATS */
+.dataset-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.ds-stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+
+.ds-num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent2);
+  display: block;
+}
+.ds-stat span:last-child { font-size: 13px; color: var(--text2); }
+
+/* KEYWORD CATEGORIES */
+.keyword-categories { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 12px; }
+
+.kw-cat h4 {
+  font-size: 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fake-h4 { color: #ef4444; }
+.real-h4 { color: #22c55e; }
+
+.kw-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.kw-tag {
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.kw-tag.fake-kw { background: rgba(239,68,68,0.1); color: #fca5a5; border: 1px solid rgba(239,68,68,0.25); }
+.kw-tag.real-kw { background: rgba(34,197,94,0.1); color: #86efac; border: 1px solid rgba(34,197,94,0.25); }
+
+/* ML CARDS */
+.ml-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+.ml-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: all 0.2s;
+}
+.ml-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.ml-card h4 { font-size: 15px; margin-bottom: 8px; }
+.ml-card p { color: var(--text2); font-size: 13px; line-height: 1.6; }
+
+@media (max-width: 768px) {
+  .dataset-stats { grid-template-columns: repeat(2, 1fr); }
+  .keyword-categories { grid-template-columns: 1fr; }
+  .ml-cards { grid-template-columns: 1fr; }
+}
